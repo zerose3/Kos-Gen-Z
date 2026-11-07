@@ -1,0 +1,11 @@
+import {cx} from '@/lib/ui';
+export const Field=({label,...p})=><div><label className={cx.label}>{label}</label><input {...p} className={cx.input}/></div>;
+export const Area=({label,...p})=><div><label className={cx.label}>{label}</label><textarea rows={3} {...p} className={cx.input}/></div>;
+export const Select=({label,options,...p})=><div><label className={cx.label}>{label}</label><select {...p} className={cx.input}>{options.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>;
+const T={ok:'bg-emerald-50 text-emerald-700',wait:'bg-amber-50 text-amber-700',bad:'bg-rose-50 text-rose-700',mut:'bg-slate-100 text-slate-600',info:'bg-sky-50 text-sky-700'};
+const M={Tersedia:'ok',Terisi:'info',Perbaikan:'wait',Lunas:'ok','Menunggu Verifikasi':'wait',Menunggak:'bad','Belum Bayar':'mut',Baru:'bad',Diproses:'wait',Selesai:'ok',Aktif:'ok',Keluar:'mut'};
+export const Badge=({s})=><span className={'inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold '+T[M[s]||'mut']}>{s}</span>;
+export const Flash=({msg})=>msg?<p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">{msg}</p>:null;
+export const Stat=({k,v})=><div className={cx.card}><p className="text-sm text-slate-500">{k}</p><p className="mt-1 text-2xl font-bold text-slate-900">{v}</p></div>;
+export const Title=({children})=><h1 className="mb-5 text-2xl font-bold tracking-tight text-slate-900">{children}</h1>;
+export const Table=({head,children})=><div className={cx.card+' overflow-x-auto !p-0'}><table className="w-full min-w-[600px]"><thead className="border-b border-slate-100 bg-slate-50"><tr>{head.map(h=><th key={h} className={cx.th}>{h}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{children}</tbody></table></div>;
