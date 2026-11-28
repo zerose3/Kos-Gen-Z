@@ -17,3 +17,8 @@ Konsep mengikuti KOSKITA: landing publik, detail kamar, login dengan persetujuan
 Push ke GitHub, Import di Vercel, tambahkan keempat environment variable yang sama, lalu Deploy.
 Cron di `vercel.json` membuat tagihan setiap tanggal 1 pukul 00.00 UTC. Tes manual:
 curl -H "Authorization: Bearer CRON_SECRET_ANDA" https://domain-anda.vercel.app/api/cron/generate-bills
+
+## Pembaruan: pemesanan kamar, Google, lokasi
+- Proyek lama: jalankan `supabase-update.sql` sekali di SQL Editor. Proyek baru: cukup `supabase.sql`.
+- Ubah data kontak kos (alamat, WhatsApp, Instagram, jam) di `lib/kost.js`.
+- Login Google (opsional): buat OAuth Client ID (tipe Web) di Google Cloud Console dengan Authorized redirect URI = alamat callback dari Supabase (tampil di Authentication > Sign In / Providers > Google). Aktifkan Google di Supabase dan tempel Client ID serta Secret. Di Authentication > URL Configuration isi Site URL dan Redirect URLs (http://localhost:3000/** dan alamat Vercel Anda/**).
